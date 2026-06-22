@@ -150,6 +150,75 @@
 
   #taskInput:focus, #urlInput:focus { border-color: var(--mane); }
 
+  #notesInput {
+    width: 100%;
+    padding: 11px 16px;
+    border: 2px solid var(--line);
+    border-radius: 18px;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 10px;
+    font-family: inherit;
+    background: var(--input-bg);
+    color: var(--ink);
+    resize: none;
+    min-height: 48px;
+  }
+
+  #notesInput:focus { border-color: var(--mane); }
+
+  .important-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 10px;
+    cursor: pointer;
+  }
+
+  .important-toggle input { width: 17px; height: 17px; accent-color: var(--mane); cursor: pointer; }
+
+  #searchInput {
+    width: 100%;
+    padding: 10px 16px;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 14px;
+    font-family: inherit;
+    background: var(--input-bg);
+    color: var(--ink);
+  }
+
+  #searchInput:focus { border-color: var(--mane); }
+
+  .task-notes {
+    font-size: 13px;
+    color: var(--done);
+    margin-left: 30px;
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  li.important {
+    border-left: 5px solid var(--mane);
+  }
+
+  .star-mark {
+    color: var(--mane);
+    margin-right: 2px;
+  }
+
+  .no-results {
+    text-align: center;
+    color: var(--done);
+    font-size: 14px;
+    padding: 20px 0;
+  }
+
   .datetime-row {
     display: flex;
     gap: 8px;
@@ -251,10 +320,110 @@
     border: 2px solid var(--line);
     border-radius: 999px;
     font-size: 17px;
-    margin-bottom: 10px;
     background: var(--input-bg);
     color: var(--ink);
     font-family: inherit;
+  }
+
+  .category-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .category-row #categoryInput { flex: 1; margin-bottom: 0; }
+
+  .cat-manage-btn {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    background: var(--input-bg);
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .new-category-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .new-category-row input {
+    flex: 1;
+    padding: 9px 14px;
+    border: 2px solid var(--mane);
+    border-radius: 999px;
+    font-size: 15px;
+    font-family: inherit;
+    background: var(--input-bg);
+    color: var(--ink);
+  }
+
+  .new-category-row button {
+    padding: 9px 14px;
+    border: none;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  #newCategoryConfirm { background: var(--mane); color: white; }
+  #newCategoryCancel { background: var(--input-bg); color: var(--ink); border: 2px solid var(--line); }
+
+  .category-manage-panel {
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: var(--input-bg);
+  }
+
+  .cat-manage-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cat-manage-row:last-child { border-bottom: none; }
+
+  .cat-manage-row span.cat-name { flex: 1; font-size: 15px; font-weight: 600; }
+
+  .cat-manage-row input.cat-rename-input {
+    flex: 1;
+    padding: 6px 10px;
+    border: 2px solid var(--mane);
+    border-radius: 999px;
+    font-size: 14px;
+    font-family: inherit;
+  }
+
+  .cat-manage-row button {
+    border: none;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .cat-manage-row .rename-btn { background: var(--mane-light); color: var(--ink); }
+  .cat-manage-row .delete-btn { background: var(--blush); color: #B05A60; }
+  .cat-manage-row .save-rename-btn { background: var(--mane); color: white; }
+  .cat-manage-row .cancel-rename-btn { background: var(--input-bg); color: var(--ink); border: 2px solid var(--line); }
+
+  .category-manage-empty {
+    font-size: 13px;
+    color: var(--done);
+    text-align: center;
+    padding: 6px 0;
   }
 
   .category-header {
@@ -469,6 +638,92 @@
     opacity: 0.7;
   }
 
+  .backup-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 22px;
+    border-top: 2px solid var(--line);
+    padding-top: 18px;
+  }
+
+  .share-row {
+    display: flex;
+    margin-top: 14px;
+  }
+
+  .share-btn {
+    width: 100%;
+    text-align: center;
+    padding: 11px;
+    border: 2px solid var(--mane);
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--mane-light);
+    color: var(--ink);
+    font-family: inherit;
+  }
+
+  .share-status {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--mane);
+  }
+
+  .backup-btn {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--input-bg);
+    color: var(--ink);
+  }
+
+  .backup-btn input[type="file"] {
+    display: none;
+  }
+
+  .import-confirm {
+    margin-top: 12px;
+    padding: 14px;
+    border: 2px solid var(--mane);
+    border-radius: 16px;
+    background: var(--mane-light);
+  }
+
+  .import-confirm p {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .import-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .import-actions button {
+    flex: 1;
+    padding: 9px;
+    border: none;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  #importConfirmBtn { background: var(--mane); color: white; }
+  #importCancelBtn { background: var(--input-bg); color: var(--ink); border: 2px solid var(--line); }
+
   .footer {
     margin-top: 18px;
     font-size: 15px;
@@ -501,12 +756,19 @@
 
   <div class="input-block">
     <input id="taskInput" type="text" placeholder="輸入事項...">
-    <select id="categoryInput">
-      <option value="工作">工作</option>
-      <option value="家庭">家庭</option>
-      <option value="其他">其他</option>
-    </select>
+    <div class="category-row">
+      <select id="categoryInput"></select>
+      <button type="button" id="categoryManageBtn" class="cat-manage-btn">⚙️</button>
+    </div>
+    <div class="new-category-row" id="newCategoryRow" style="display:none;">
+      <input id="newCategoryInput" type="text" placeholder="輸入新類別名稱">
+      <button id="newCategoryConfirm">新增</button>
+      <button id="newCategoryCancel">取消</button>
+    </div>
+    <div class="category-manage-panel" id="categoryManagePanel" style="display:none;"></div>
     <input id="urlInput" type="text" placeholder="網址(選填,例如 https://...)">
+    <textarea id="notesInput" placeholder="備註(選填,可以寫補充說明)"></textarea>
+    <label class="important-toggle"><input type="checkbox" id="importantInput"> ⭐ 標記為重要事項</label>
     <div class="datetime-row">
       <input id="dueDate" type="date">
       <input id="dueTime" type="time">
@@ -518,11 +780,30 @@
     <button id="addBtn">新增</button>
   </div>
 
+  <input id="searchInput" type="text" placeholder="🔍 搜尋待辦事項...">
+
   <ul id="list"></ul>
   <div class="footer" id="counter"></div>
 
   <div class="archive-toggle" id="archiveToggle"></div>
   <ul id="archiveList" style="display:none;"></ul>
+
+  <div class="share-row">
+    <button class="share-btn" id="shareBtn">📋 複製清單</button>
+  </div>
+  <div class="share-status" id="shareStatus" style="display:none;"></div>
+
+  <div class="backup-row">
+    <button class="backup-btn" id="exportBtn">📤 匯出備份</button>
+    <label class="backup-btn">📥 匯入備份<input id="importInput" type="file" accept="application/json,.json"></label>
+  </div>
+  <div class="import-confirm" id="importConfirm" style="display:none;">
+    <p id="importMessage"></p>
+    <div class="import-actions">
+      <button id="importConfirmBtn">確認覆蓋並還原</button>
+      <button id="importCancelBtn">取消</button>
+    </div>
+  </div>
   </div>
 </div>
 <div class="photo-modal" id="photoModal">
@@ -581,7 +862,214 @@
 
   const input = document.getElementById("taskInput");
   const urlInput = document.getElementById("urlInput");
+  const notesInput = document.getElementById("notesInput");
+  const importantInput = document.getElementById("importantInput");
+  const searchInput = document.getElementById("searchInput");
+
+  let searchQuery = "";
+  searchInput.addEventListener("input", () => {
+    searchQuery = searchInput.value.trim().toLowerCase();
+    render();
+  });
   const categoryInput = document.getElementById("categoryInput");
+  const categoryManageBtn = document.getElementById("categoryManageBtn");
+  const categoryManagePanel = document.getElementById("categoryManagePanel");
+  const newCategoryRow = document.getElementById("newCategoryRow");
+  const newCategoryInput = document.getElementById("newCategoryInput");
+  const newCategoryConfirm = document.getElementById("newCategoryConfirm");
+  const newCategoryCancel = document.getElementById("newCategoryCancel");
+
+  let slotWork = localStorage.getItem("slotWorkName");
+  if (slotWork === null) slotWork = "工作";
+  if (slotWork === "") slotWork = null; // 空字串代表已被刪除
+
+  let slotFamily = localStorage.getItem("slotFamilyName");
+  if (slotFamily === null) slotFamily = "家庭";
+  if (slotFamily === "") slotFamily = null;
+
+  let slotOther = localStorage.getItem("slotOtherName") || "其他"; // 永遠存在,不能刪除
+
+  function saveSlots() {
+    localStorage.setItem("slotWorkName", slotWork === null ? "" : slotWork);
+    localStorage.setItem("slotFamilyName", slotFamily === null ? "" : slotFamily);
+    localStorage.setItem("slotOtherName", slotOther);
+  }
+
+  let customCategories = JSON.parse(localStorage.getItem("customCategories") || "[]");
+
+  function saveCategories() {
+    localStorage.setItem("customCategories", JSON.stringify(customCategories));
+  }
+
+  // 類別顯示順序:工作、家庭(若未被刪除)、所有自訂類別、其他(永遠排最後)
+  function getCategoryOrder() {
+    return [slotWork, slotFamily, ...customCategories, slotOther].filter(Boolean);
+  }
+
+  // 取得目前所有「可管理」的類別清單,標記類型以決定能不能刪除
+  function getManageableCategories() {
+    const list = [];
+    if (slotWork) list.push({ type: "work", name: slotWork });
+    if (slotFamily) list.push({ type: "family", name: slotFamily });
+    customCategories.forEach(name => list.push({ type: "custom", name }));
+    list.push({ type: "other", name: slotOther });
+    return list;
+  }
+
+  const CUSTOM_COLORS = [
+    { bg: "#C7E3D4", text: "#2F4A3D" },
+    { bg: "#DCD0EF", text: "#4A3B66" },
+    { bg: "#C3DCEF", text: "#2C4A66" },
+    { bg: "#EFE0BE", text: "#5C4A22" },
+    { bg: "#EFCBD6", text: "#5C2C3A" }
+  ];
+
+  function getCustomColor(catName) {
+    const idx = customCategories.indexOf(catName) % CUSTOM_COLORS.length;
+    return CUSTOM_COLORS[idx] || CUSTOM_COLORS[0];
+  }
+
+  // 重新產生「新增事項」下拉選單的選項
+  function populateCategorySelect(selectEl, selectedValue) {
+    const order = getCategoryOrder();
+    const current = selectedValue || selectEl.value || order[0];
+    selectEl.innerHTML = "";
+    order.forEach(cat => {
+      const opt = document.createElement("option");
+      opt.value = cat;
+      opt.textContent = cat;
+      selectEl.appendChild(opt);
+    });
+    const addOpt = document.createElement("option");
+    addOpt.value = "__add__";
+    addOpt.textContent = "+ 新增類別";
+    selectEl.appendChild(addOpt);
+    selectEl.value = order.includes(current) ? current : order[0];
+  }
+
+  populateCategorySelect(categoryInput);
+
+  categoryInput.addEventListener("change", () => {
+    if (categoryInput.value === "__add__") {
+      categoryInput.value = getCategoryOrder()[0];
+      newCategoryRow.style.display = "flex";
+      newCategoryInput.focus();
+    }
+  });
+
+  function closeNewCategoryRow() {
+    newCategoryRow.style.display = "none";
+    newCategoryInput.value = "";
+  }
+
+  newCategoryConfirm.addEventListener("click", () => {
+    const name = newCategoryInput.value.trim();
+    if (name === "") return;
+    if (getCategoryOrder().includes(name)) {
+      newCategoryInput.placeholder = "這個名稱已經存在,換一個試試";
+      newCategoryInput.value = "";
+      return;
+    }
+    customCategories.push(name);
+    saveCategories();
+    populateCategorySelect(categoryInput, name);
+    closeNewCategoryRow();
+  });
+
+  newCategoryCancel.addEventListener("click", closeNewCategoryRow);
+
+  // ---- 類別管理面板(改名/刪除自訂類別) ----
+  categoryManageBtn.addEventListener("click", () => {
+    const isOpen = categoryManagePanel.style.display === "block";
+    categoryManagePanel.style.display = isOpen ? "none" : "block";
+    if (!isOpen) renderCategoryManagePanel();
+  });
+
+  function renderCategoryManagePanel() {
+    const items = getManageableCategories();
+
+    categoryManagePanel.innerHTML = items.map((item, i) => `
+      <div class="cat-manage-row" data-index="${i}">
+        <span class="cat-name">${item.name}</span>
+        <button class="rename-btn">改名</button>
+        ${item.type !== "other" ? '<button class="delete-btn">刪除</button>' : '<span style="font-size:12px;color:var(--done);">預設,不可刪除</span>'}
+      </div>
+    `).join("");
+
+    categoryManagePanel.querySelectorAll(".cat-manage-row").forEach((row) => {
+      const i = Number(row.dataset.index);
+      const item = items[i];
+      const oldName = item.name;
+
+      row.querySelector(".rename-btn").addEventListener("click", () => {
+        row.innerHTML = `
+          <input class="cat-rename-input" type="text" value="${oldName}">
+          <button class="save-rename-btn">儲存</button>
+          <button class="cancel-rename-btn">取消</button>
+        `;
+        const renameInput = row.querySelector(".cat-rename-input");
+        renameInput.focus();
+
+        row.querySelector(".save-rename-btn").addEventListener("click", () => {
+          const newName = renameInput.value.trim();
+          if (newName === "") return;
+          if (newName !== oldName && getCategoryOrder().includes(newName)) {
+            renameInput.value = "";
+            renameInput.placeholder = "名稱重複,換一個";
+            return;
+          }
+
+          if (item.type === "work") slotWork = newName;
+          else if (item.type === "family") slotFamily = newName;
+          else if (item.type === "other") slotOther = newName;
+          else {
+            const idx = customCategories.indexOf(oldName);
+            if (idx !== -1) customCategories[idx] = newName;
+          }
+
+          tasks.forEach(t => { if (t.category === oldName) t.category = newName; });
+          saveSlots();
+          saveCategories();
+          save();
+          populateCategorySelect(categoryInput);
+          render();
+          renderCategoryManagePanel();
+        });
+
+        row.querySelector(".cancel-rename-btn").addEventListener("click", renderCategoryManagePanel);
+      });
+
+      const deleteBtn = row.querySelector(".delete-btn");
+      if (!deleteBtn) return; // 「其他」沒有刪除按鈕
+
+      deleteBtn.addEventListener("click", () => {
+        if (deleteBtn.dataset.confirming === "true") {
+          if (item.type === "work") slotWork = null;
+          else if (item.type === "family") slotFamily = null;
+          else {
+            const idx = customCategories.indexOf(oldName);
+            if (idx !== -1) customCategories.splice(idx, 1);
+          }
+          tasks.forEach(t => { if (t.category === oldName) t.category = slotOther; });
+          saveSlots();
+          saveCategories();
+          save();
+          populateCategorySelect(categoryInput);
+          render();
+          renderCategoryManagePanel();
+          return;
+        }
+        deleteBtn.dataset.confirming = "true";
+        deleteBtn.textContent = "確定刪除?";
+        setTimeout(() => {
+          if (deleteBtn.dataset.confirming === "true") {
+            deleteBtn.dataset.confirming = "false";
+            deleteBtn.textContent = "刪除";
+          }
+        }, 3000);
+      });
+    });
+  }
   const photoInput = document.getElementById("photoInput");
   const cameraInput = document.getElementById("cameraInput");
 
@@ -636,15 +1124,15 @@
         <div class="edit-form">
           <input class="edit-text" type="text" value="${task.text.replace(/"/g, '&quot;')}">
           <select class="edit-category">
-            <option value="工作" ${task.category === "工作" ? "selected" : ""}>工作</option>
-            <option value="家庭" ${task.category === "家庭" ? "selected" : ""}>家庭</option>
-            <option value="其他" ${(!task.category || task.category === "其他") ? "selected" : ""}>其他</option>
+            ${getCategoryOrder().map(cat => `<option value="${cat}" ${ (task.category || slotOther) === cat ? "selected" : ""}>${cat}</option>`).join("")}
           </select>
           <div class="edit-row">
             <input class="edit-date" type="date" value="${task.due ? task.due.split("T")[0] : ""}">
             <input class="edit-time" type="time" value="${task.due ? task.due.split("T")[1] : ""}">
           </div>
           <input class="edit-url" type="text" placeholder="網址(選填)" value="${task.url || ""}">
+          <textarea class="edit-notes" placeholder="備註(選填)">${task.notes || ""}</textarea>
+          <label class="important-toggle"><input type="checkbox" class="edit-important" ${task.important ? "checked" : ""}> ⭐ 標記為重要事項</label>
           <div class="edit-photo-list"></div>
           <div class="photo-row">
             <label class="photo-btn">📷 拍照<input class="edit-camera" type="file" accept="image/*" capture="environment"></label>
@@ -704,6 +1192,8 @@
           category: li.querySelector(".edit-category").value,
           due: newDue,
           url: newUrl || null,
+          notes: li.querySelector(".edit-notes").value.trim() || null,
+          important: li.querySelector(".edit-important").checked,
           photos: editPhotos
         };
 
@@ -721,17 +1211,19 @@
     }
 
     if (task.done) li.classList.add("done");
+    if (task.important && !task.done) li.classList.add("important");
 
     const isOverdue = task.due && !task.done && new Date(task.due) < new Date();
 
     li.innerHTML = `
       <div class="row-top">
         <input type="checkbox" ${task.done ? "checked" : ""}>
-        <span class="text">${task.text}</span>
+        <span class="text">${task.important ? '<span class="star-mark">⭐</span>' : ""}${task.text}</span>
         <button class="edit">編輯</button>
         <button class="delete">刪除</button>
       </div>
       ${task.due ? `<div class="meta ${isOverdue ? "overdue" : ""}">${isOverdue ? "已逾期 " : "提醒 "}${formatDue(task.due)}</div>` : ""}
+      ${task.notes ? `<div class="task-notes">${task.notes}</div>` : ""}
       ${task.url ? `<a class="task-link" href="${task.url}" target="_blank" rel="noopener">🔗 開啟連結</a>` : ""}
       ${task.photos && task.photos.length ? `<div class="photo-list">${task.photos.map(p => `<img class="task-photo" src="${p}">`).join("")}</div>` : ""}
     `;
@@ -782,25 +1274,46 @@
   function render() {
     list.innerHTML = "";
 
-    const archived = tasks.filter(isArchived);
-    const active = tasks.filter(t => !isArchived(t));
+    const searchFiltered = searchQuery
+      ? tasks.filter(t =>
+          t.text.toLowerCase().includes(searchQuery) ||
+          (t.notes || "").toLowerCase().includes(searchQuery)
+        )
+      : tasks;
 
-    // 類別顯示順序:固定的類別排前面,其他沒見過的類別排最後
-    const categoryOrder = ["工作", "家庭", "其他"];
-    const categories = [...new Set(active.map(t => t.category || "其他"))]
+    const archived = searchFiltered.filter(isArchived);
+    const active = searchFiltered.filter(t => !isArchived(t));
+
+    if (searchQuery && active.length === 0 && archived.length === 0) {
+      list.innerHTML = `<div class="no-results">沒有找到符合「${searchInput.value}」的事項</div>`;
+    }
+
+    const categoryOrder = getCategoryOrder();
+    const categories = [...new Set(active.map(t => t.category || slotOther))]
       .sort((a, b) => categoryOrder.indexOf(a) - categoryOrder.indexOf(b));
 
     categories.forEach((category) => {
-      const catClassMap = { "工作": "cat-work", "家庭": "cat-family", "其他": "cat-other" };
       const header = document.createElement("div");
-      header.className = "category-header " + (catClassMap[category] || "cat-other");
+      if (category === slotWork) {
+        header.className = "category-header cat-work";
+      } else if (category === slotFamily) {
+        header.className = "category-header cat-family";
+      } else if (category === slotOther) {
+        header.className = "category-header cat-other";
+      } else {
+        header.className = "category-header";
+        const c = getCustomColor(category);
+        header.style.background = c.bg;
+        header.style.color = c.text;
+      }
       header.textContent = category;
       list.appendChild(header);
 
       // 同一類別內,依照截止時間排序,沒設定時間的排在最後
       const group = active
-        .filter(t => (t.category || "其他") === category)
+        .filter(t => (t.category || slotOther) === category)
         .sort((a, b) => {
+          if (!!a.important !== !!b.important) return a.important ? -1 : 1;
           if (!a.due) return 1;
           if (!b.due) return -1;
           return new Date(a.due) - new Date(b.due);
@@ -885,10 +1398,17 @@
       photos.push(await resizePhoto(file, 400));
     }
 
-    tasks.push({ text: value, done: false, due, url: url || null, photos, category: categoryInput.value, completedAt: null });
+    tasks.push({
+      text: value, done: false, due, url: url || null, photos,
+      category: categoryInput.value, completedAt: null,
+      notes: notesInput.value.trim() || null,
+      important: importantInput.checked
+    });
     save();
     input.value = "";
     urlInput.value = "";
+    notesInput.value = "";
+    importantInput.checked = false;
     dueDateInput.value = "";
     dueTimeInput.value = "";
     photoInput.value = "";
@@ -901,6 +1421,168 @@
   addBtn.addEventListener("click", addTask);
   input.addEventListener("keydown", (e) => { if (e.key === "Enter") addTask(); });
   urlInput.addEventListener("keydown", (e) => { if (e.key === "Enter") addTask(); });
+
+  // ---- 複製清單/分享 ----
+  const shareBtn = document.getElementById("shareBtn");
+  const shareStatus = document.getElementById("shareStatus");
+
+  function buildShareText() {
+    const searchFiltered = searchQuery
+      ? tasks.filter(t =>
+          t.text.toLowerCase().includes(searchQuery) ||
+          (t.notes || "").toLowerCase().includes(searchQuery)
+        )
+      : tasks;
+    const active = searchFiltered.filter(t => !isArchived(t));
+
+    const categoryOrder = getCategoryOrder();
+    const categories = [...new Set(active.map(t => t.category || slotOther))]
+      .sort((a, b) => categoryOrder.indexOf(a) - categoryOrder.indexOf(b));
+
+    const dateStr = new Date().toLocaleDateString("zh-TW", { year: "numeric", month: "long", day: "numeric" });
+    let lines = [`${nameInput.value || "我"}的待辦清單(${dateStr})`, ""];
+
+    categories.forEach(category => {
+      const group = active
+        .filter(t => (t.category || slotOther) === category)
+        .sort((a, b) => {
+          if (!!a.important !== !!b.important) return a.important ? -1 : 1;
+          if (!a.due) return 1;
+          if (!b.due) return -1;
+          return new Date(a.due) - new Date(b.due);
+        });
+
+      lines.push(category);
+      group.forEach(t => {
+        let line = `${t.done ? "☑" : "☐"} ${t.important ? "⭐ " : ""}${t.text}`;
+        if (t.due) line += ` ⏰${formatDue(t.due)}`;
+        if (t.photos && t.photos.length) line += " 📷";
+        lines.push(line);
+        if (t.notes) lines.push(`   備註:${t.notes}`);
+        if (t.url) lines.push(`   ${t.url}`);
+      });
+      lines.push("");
+    });
+
+    return lines.join("\n").trim();
+  }
+
+  function showShareStatus(message) {
+    shareStatus.textContent = message;
+    shareStatus.style.display = "block";
+    setTimeout(() => { shareStatus.style.display = "none"; }, 3000);
+  }
+
+  shareBtn.addEventListener("click", async () => {
+    const text = buildShareText();
+
+    if (navigator.share) {
+      try {
+        await navigator.share({ text });
+        return;
+      } catch (err) {
+        if (err.name === "AbortError") return; // 使用者自己取消分享,不用顯示錯誤
+        // 分享失敗就往下走,改用複製到剪貼簿
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(text);
+      showShareStatus("已複製,可以貼到任何地方");
+    } catch (err) {
+      showShareStatus("複製失敗,你的瀏覽器可能不支援這個功能");
+    }
+  });
+  const exportBtn = document.getElementById("exportBtn");
+  exportBtn.addEventListener("click", () => {
+    const backup = {
+      tasks: tasks,
+      userName: nameInput.value,
+      darkMode: localStorage.getItem("darkMode") === "true",
+      customCategories: customCategories
+    };
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const dateStr = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = `todolist-backup-${dateStr}.json`;
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  // ---- 匯入備份 ----
+  const importInput = document.getElementById("importInput");
+  const importConfirm = document.getElementById("importConfirm");
+  const importMessage = document.getElementById("importMessage");
+  const importConfirmBtn = document.getElementById("importConfirmBtn");
+  const importCancelBtn = document.getElementById("importCancelBtn");
+  let pendingImportData = null;
+
+  importInput.addEventListener("change", () => {
+    const file = importInput.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const data = JSON.parse(e.target.result);
+        if (!Array.isArray(data.tasks)) throw new Error("格式不正確");
+        pendingImportData = data;
+        importMessage.textContent = `這個備份檔有 ${data.tasks.length} 筆事項,確定要覆蓋目前畫面上的資料嗎?`;
+        importConfirm.style.display = "block";
+      } catch (err) {
+        importMessage.textContent = "這個檔案不是有效的備份檔,請重新選擇。";
+        importConfirmBtn.style.display = "none";
+        importConfirm.style.display = "block";
+        pendingImportData = null;
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  importConfirmBtn.addEventListener("click", () => {
+    if (!pendingImportData) return;
+    tasks = pendingImportData.tasks;
+
+    // 把備份檔裡用到、但目前清單沒有的類別,自動補進自訂類別清單
+    if (Array.isArray(pendingImportData.customCategories)) {
+      pendingImportData.customCategories.forEach(cat => {
+        if (!customCategories.includes(cat)) customCategories.push(cat);
+      });
+    }
+    const knownCategories = getCategoryOrder();
+    const usedCategories = new Set(tasks.map(t => t.category).filter(Boolean));
+    usedCategories.forEach(cat => {
+      if (!knownCategories.includes(cat)) customCategories.push(cat);
+    });
+    saveCategories();
+    populateCategorySelect(categoryInput);
+
+    if (typeof pendingImportData.userName === "string") {
+      nameInput.value = pendingImportData.userName;
+      localStorage.setItem("userName", pendingImportData.userName);
+    }
+    if (typeof pendingImportData.darkMode === "boolean") {
+      localStorage.setItem("darkMode", pendingImportData.darkMode.toString());
+      applyTheme();
+    }
+    save();
+    render();
+    pendingImportData = null;
+    importConfirm.style.display = "none";
+    importInput.value = "";
+  });
+
+  importCancelBtn.addEventListener("click", () => {
+    pendingImportData = null;
+    importConfirm.style.display = "none";
+    importConfirmBtn.style.display = "block";
+    importInput.value = "";
+  });
 
   // 每30秒重新整理一次畫面,讓逾期的事項即時變成紅字提示
   setInterval(() => {
