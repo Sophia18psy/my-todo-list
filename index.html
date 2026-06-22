@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>待辦清單</title>
+<style>
+  :root {
+    --cream: #FFF3DC;
+    --card: #FFFBF2;
+    --ink: #4A3826;
+    --mane: #F0A857;
+    --mane-light: #FFD9A0;
+    --cap: #2B2B2B;
+    --blush: #FFD9DC;
+    --line: #F0DDB8;
+    --done: #C9B79A;
+    --warn: #E0922F;
+    --input-bg: #FFFFFF;
+  }
+
+  body.dark {
+    --cream: #221B14;
+    --card: #2E2419;
+    --ink: #F2E6D2;
+    --mane: #F0A857;
+    --mane-light: #5A4226;
+    --cap: #F2E6D2;
+    --blush: #4A2E33;
+    --line: #4A3B28;
+    --done: #8C7B63;
+    --warn: #F0B94E;
+    --input-bg: #3A2F21;
+  }
+
+  .theme-toggle {
+    position: absolute;
+    top: 18px;
+    left: 22px;
+    font-size: 18px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Baloo 2", "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    display: flex;
+    justify-content: center;
+    padding: 48px 16px 32px;
+    min-height: 100vh;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--card);
+    border-radius: 34px;
+    padding: 0 0 28px;
+    box-shadow: 0 14px 30px rgba(240, 168, 87, 0.28);
+    position: relative;
+    overflow: visible;
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 86px;
+    height: 30px;
+    background: var(--cap);
+    border-radius: 50px 50px 6px 6px;
+  }
+
+  .card-inner {
+    padding: 30px 26px 0;
+  }
+
+  .credit {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    font-size: 12px;
+    color: var(--done);
+    letter-spacing: 0.5px;
+  }
+
+  #nameInput {
+    font-size: 30px;
+    font-weight: 700;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--ink);
+    width: 100%;
+    margin: 4px 0 2px;
+    padding: 0;
+    font-family: inherit;
+  }
+
+  #nameInput::placeholder {
+    color: var(--line);
+    font-weight: 400;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--mane);
+    margin-bottom: 20px;
+  }
+
+  .input-block {
+    background: var(--cream);
+    border: 2px solid var(--line);
+    border-radius: 22px;
+    padding: 18px;
+    margin-bottom: 22px;
+  }
+
+  #taskInput, #urlInput {
+    width: 100%;
+    padding: 11px 16px;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    font-size: 17px;
+    outline: none;
+    margin-bottom: 10px;
+    font-family: inherit;
+    background: var(--input-bg);
+    color: var(--ink);
+  }
+
+  #taskInput:focus, #urlInput:focus { border-color: var(--mane); }
+
+  .datetime-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .datetime-row input {
+    flex: 1;
+    padding: 9px 12px;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    font-size: 16px;
+    color: var(--ink);
+    background: var(--input-bg);
+  }
+
+  #addBtn {
+    width: 100%;
+    background: var(--mane);
+    color: white;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 16px;
+    font-size: 18px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(240, 168, 87, 0.5);
+    transition: transform 0.12s ease;
+  }
+
+  #addBtn:hover { transform: scale(1.03); }
+  #addBtn:active { transform: scale(0.98); }
+
+  ul#list { list-style: none; margin: 0; padding: 0; }
+
+  li {
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border: 2px solid var(--line);
+    border-radius: 20px;
+    background: var(--input-bg);
+  }
+
+  .row-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  li input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--mane);
+    cursor: pointer;
+  }
+
+  li span.text { flex: 1; font-size: 18px; font-weight: 500; }
+
+  li.done {
+    background: var(--card);
+  }
+
+  li.done span.text {
+    text-decoration: line-through;
+    color: var(--done);
+  }
+
+  .meta {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--done);
+    margin-left: 30px;
+    margin-top: 4px;
+  }
+
+  .meta.overdue { color: var(--mane); }
+
+  .task-link {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--mane);
+    margin-left: 30px;
+    margin-top: 4px;
+    display: inline-block;
+    text-decoration: none;
+  }
+
+  .task-link:hover { text-decoration: underline; }
+
+  #categoryInput {
+    width: 100%;
+    padding: 11px 16px;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    font-size: 17px;
+    margin-bottom: 10px;
+    background: var(--input-bg);
+    color: var(--ink);
+    font-family: inherit;
+  }
+
+  .category-header {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--mane-light);
+    margin: 18px 0 8px;
+    padding: 5px 16px;
+    border-radius: 999px;
+  }
+
+  .category-header.cat-work { background: var(--mane); color: white; }
+  .category-header.cat-family { background: var(--blush); color: var(--ink); }
+  .category-header.cat-other { background: var(--cream); color: var(--ink); border: 2px solid var(--line); }
+
+  .category-header:first-child { margin-top: 0; }
+
+  .photo-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .photo-btn {
+    flex: 1;
+    text-align: center;
+    padding: 9px;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--input-bg);
+    color: var(--ink);
+  }
+
+  .photo-btn:active { transform: scale(0.96); }
+
+  .photo-btn input[type="file"] {
+    display: none;
+  }
+
+  .photo-btn.has-file {
+    border-color: var(--mane);
+    color: var(--mane);
+    background: #FFF6EA;
+  }
+
+  .photo-list {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    margin-left: 30px;
+    flex-wrap: wrap;
+  }
+
+  .task-photo {
+    display: block;
+    max-width: 80px;
+    max-height: 80px;
+    border-radius: 14px;
+    border: 3px solid var(--card);
+    box-shadow: 0 4px 10px rgba(240,168,87,0.35);
+    cursor: pointer;
+  }
+
+  .photo-modal {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(74,56,38,0.75);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 20px;
+  }
+
+  .photo-modal.open { display: flex; }
+
+  .photo-modal img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 20px;
+  }
+
+  li button.delete {
+    background: var(--blush);
+    border: none;
+    color: #B05A60;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  li button.delete:hover { background: #B05A60; color: white; }
+
+  li button.edit {
+    background: var(--mane-light);
+    border: none;
+    color: #8A5A1F;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  li button.edit:hover { background: var(--mane); color: white; }
+
+  .edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 6px 0;
+  }
+
+  .edit-form input, .edit-form select {
+    padding: 9px 14px;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    font-size: 16px;
+    width: 100%;
+    font-family: inherit;
+  }
+
+  .edit-form .edit-row {
+    display: flex;
+    gap: 6px;
+  }
+
+  .edit-form .edit-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .edit-form .edit-actions button {
+    flex: 1;
+    padding: 9px;
+    border: none;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .edit-form .save-btn { background: var(--mane); color: white; }
+  .edit-form .cancel-btn { background: var(--input-bg); color: var(--ink); border: 2px solid var(--line) !important; }
+
+  .current-photo-note {
+    font-size: 14px;
+    color: var(--done);
+  }
+
+  .edit-photo-list {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .edit-photo-thumb {
+    position: relative;
+    width: 56px;
+    height: 56px;
+  }
+
+  .edit-photo-thumb img {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid var(--line);
+  }
+
+  .edit-photo-thumb .remove-photo {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--mane);
+    color: white;
+    border: none;
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .archive-toggle {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--done);
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  #archiveList {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+  }
+
+  #archiveList li {
+    opacity: 0.7;
+  }
+
+  .footer {
+    margin-top: 18px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--mane);
+    text-align: right;
+  }
+
+  .notice {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--warn);
+    margin-bottom: 16px;
+    cursor: pointer;
+    text-decoration: underline;
+    display: inline-block;
+  }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="card">
+  <div class="card-inner">
+  <button class="theme-toggle" id="themeToggle">🌙</button>
+  <div class="credit">熊師瑤設計</div>
+  <input id="nameInput" type="text" placeholder="輸入你的名字" autocomplete="off">
+  <div class="subtitle" id="dateLabel"></div>
+
+  <div class="input-block">
+    <input id="taskInput" type="text" placeholder="輸入事項...">
+    <select id="categoryInput">
+      <option value="工作">工作</option>
+      <option value="家庭">家庭</option>
+      <option value="其他">其他</option>
+    </select>
+    <input id="urlInput" type="text" placeholder="網址(選填,例如 https://...)">
+    <div class="datetime-row">
+      <input id="dueDate" type="date">
+      <input id="dueTime" type="time">
+    </div>
+    <div class="photo-row">
+      <label class="photo-btn">📷 拍照<input id="cameraInput" type="file" accept="image/*" capture="environment"></label>
+      <label class="photo-btn">🖼️ 相簿<input id="photoInput" type="file" accept="image/*" multiple></label>
+    </div>
+    <button id="addBtn">新增</button>
+  </div>
+
+  <ul id="list"></ul>
+  <div class="footer" id="counter"></div>
+
+  <div class="archive-toggle" id="archiveToggle"></div>
+  <ul id="archiveList" style="display:none;"></ul>
+  </div>
+</div>
+<div class="photo-modal" id="photoModal">
+  <img id="photoModalImg" src="">
+</div>
+
+<script>
+  // 每筆事項現在多了 due（截止日期時間,可為空）和 notified（是否已經提醒過)
+  // 先試著從 localStorage 讀取之前存過的資料,讀不到才用範例資料
+  const saved = localStorage.getItem("tasks");
+  let tasks = saved ? JSON.parse(saved) : [
+    { text: "The only thing we have to fear is fear itself.", done: false, due: null, photos: [], completedAt: null },
+    { text: "Keep your eyes on the stars, but your feet on the ground.", done: false, due: null, photos: [], completedAt: null }
+  ];
+
+  // 把目前的 tasks 存進 localStorage
+  function save() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+  }
+
+  // 記錄目前正在編輯哪一筆事項(沒有編輯中時是 null)
+  let editingIndex = null;
+
+  const list = document.getElementById("list");
+  const archiveList = document.getElementById("archiveList");
+  const archiveToggle = document.getElementById("archiveToggle");
+  const themeToggle = document.getElementById("themeToggle");
+  const nameInput = document.getElementById("nameInput");
+
+  // 深色模式:讀取之前存過的設定,套用並更新按鈕圖示
+  function applyTheme() {
+    const isDark = localStorage.getItem("darkMode") === "true";
+    document.body.classList.toggle("dark", isDark);
+    themeToggle.textContent = isDark ? "☀️" : "🌙";
+  }
+  applyTheme();
+
+  themeToggle.addEventListener("click", () => {
+    const isDark = document.body.classList.contains("dark");
+    localStorage.setItem("darkMode", (!isDark).toString());
+    applyTheme();
+  });
+
+  // 封存區是否展開,只存在記憶體裡,重新整理頁面後預設收合
+  let archiveOpen = false;
+  archiveToggle.addEventListener("click", () => {
+    archiveOpen = !archiveOpen;
+    render();
+  });
+
+  // 讀取之前存過的名字,沒有的話留空讓使用者自己填
+  nameInput.value = localStorage.getItem("userName") || "";
+  nameInput.addEventListener("input", () => {
+    localStorage.setItem("userName", nameInput.value);
+  });
+
+  const input = document.getElementById("taskInput");
+  const urlInput = document.getElementById("urlInput");
+  const categoryInput = document.getElementById("categoryInput");
+  const photoInput = document.getElementById("photoInput");
+  const cameraInput = document.getElementById("cameraInput");
+
+  // 選了照片後,讓對應按鈕變色提示「已選擇」
+  photoInput.addEventListener("change", () => {
+    photoInput.closest(".photo-btn").classList.toggle("has-file", photoInput.files.length > 0);
+  });
+  cameraInput.addEventListener("change", () => {
+    cameraInput.closest(".photo-btn").classList.toggle("has-file", cameraInput.files.length > 0);
+  });
+  const photoModal = document.getElementById("photoModal");
+  const photoModalImg = document.getElementById("photoModalImg");
+
+  photoModal.addEventListener("click", () => {
+    photoModal.classList.remove("open");
+  });
+  const dueDateInput = document.getElementById("dueDate");
+  const dueTimeInput = document.getElementById("dueTime");
+  const addBtn = document.getElementById("addBtn");
+  const counter = document.getElementById("counter");
+  const dateLabel = document.getElementById("dateLabel");
+
+  dateLabel.textContent = new Date().toLocaleDateString("zh-TW", {
+    year: "numeric", month: "long", day: "numeric", weekday: "long"
+  });
+
+  function formatDue(due) {
+    const d = new Date(due);
+    return d.toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  }
+
+  // 把舊資料格式(單張photo、notified)轉換成新格式(photos陣列、completedAt)
+  tasks.forEach(t => {
+    if (t.photo && !t.photos) { t.photos = [t.photo]; delete t.photo; }
+    if (!t.photos) t.photos = [];
+    if (t.completedAt === undefined) t.completedAt = null;
+    delete t.notified;
+  });
+
+  const ARCHIVE_AFTER_MS = 24 * 60 * 60 * 1000; // 完成超過24小時就歸檔
+
+  function isArchived(task) {
+    return task.done && task.completedAt && (Date.now() - new Date(task.completedAt).getTime() > ARCHIVE_AFTER_MS);
+  }
+
+  // 建立一筆事項的<li>,normal或編輯模式共用同一個函式
+  function createTaskLi(task, index) {
+    const li = document.createElement("li");
+
+    if (editingIndex === index) {
+      li.innerHTML = `
+        <div class="edit-form">
+          <input class="edit-text" type="text" value="${task.text.replace(/"/g, '&quot;')}">
+          <select class="edit-category">
+            <option value="工作" ${task.category === "工作" ? "selected" : ""}>工作</option>
+            <option value="家庭" ${task.category === "家庭" ? "selected" : ""}>家庭</option>
+            <option value="其他" ${(!task.category || task.category === "其他") ? "selected" : ""}>其他</option>
+          </select>
+          <div class="edit-row">
+            <input class="edit-date" type="date" value="${task.due ? task.due.split("T")[0] : ""}">
+            <input class="edit-time" type="time" value="${task.due ? task.due.split("T")[1] : ""}">
+          </div>
+          <input class="edit-url" type="text" placeholder="網址(選填)" value="${task.url || ""}">
+          <div class="edit-photo-list"></div>
+          <div class="photo-row">
+            <label class="photo-btn">📷 拍照<input class="edit-camera" type="file" accept="image/*" capture="environment"></label>
+            <label class="photo-btn">🖼️ 相簿<input class="edit-photo" type="file" accept="image/*" multiple></label>
+          </div>
+          <div class="edit-actions">
+            <button class="save-btn">儲存</button>
+            <button class="cancel-btn">取消</button>
+          </div>
+        </div>
+      `;
+
+      // 編輯中的照片清單,先複製一份,使用者可以在儲存前刪除或新增
+      let editPhotos = [...task.photos];
+      const editPhotoListEl = li.querySelector(".edit-photo-list");
+
+      function renderEditPhotoThumbs() {
+        editPhotoListEl.innerHTML = editPhotos.map((p, i) => `
+          <div class="edit-photo-thumb">
+            <img src="${p}">
+            <button class="remove-photo" data-i="${i}">×</button>
+          </div>
+        `).join("");
+        editPhotoListEl.querySelectorAll(".remove-photo").forEach(btn => {
+          btn.addEventListener("click", () => {
+            editPhotos.splice(Number(btn.dataset.i), 1);
+            renderEditPhotoThumbs();
+          });
+        });
+      }
+      renderEditPhotoThumbs();
+
+      li.querySelector(".save-btn").addEventListener("click", async () => {
+        const newText = li.querySelector(".edit-text").value.trim();
+        if (newText === "") return;
+
+        const newDate = li.querySelector(".edit-date").value;
+        const newTime = li.querySelector(".edit-time").value;
+        let newDue = null;
+        if (newDate) newDue = `${newDate}T${newTime || "09:00"}`;
+
+        let newUrl = li.querySelector(".edit-url").value.trim();
+        if (newUrl && !/^https?:\/\//i.test(newUrl)) newUrl = "https://" + newUrl;
+
+        // 把新拍的、新選的照片縮小後,加進編輯中的照片清單
+        const newFiles = [
+          ...li.querySelector(".edit-camera").files,
+          ...li.querySelector(".edit-photo").files
+        ];
+        for (const file of newFiles) {
+          editPhotos.push(await resizePhoto(file, 400));
+        }
+
+        tasks[index] = {
+          ...task,
+          text: newText,
+          category: li.querySelector(".edit-category").value,
+          due: newDue,
+          url: newUrl || null,
+          photos: editPhotos
+        };
+
+        editingIndex = null;
+        save();
+        render();
+      });
+
+      li.querySelector(".cancel-btn").addEventListener("click", () => {
+        editingIndex = null;
+        render();
+      });
+
+      return li;
+    }
+
+    if (task.done) li.classList.add("done");
+
+    const isOverdue = task.due && !task.done && new Date(task.due) < new Date();
+
+    li.innerHTML = `
+      <div class="row-top">
+        <input type="checkbox" ${task.done ? "checked" : ""}>
+        <span class="text">${task.text}</span>
+        <button class="edit">編輯</button>
+        <button class="delete">刪除</button>
+      </div>
+      ${task.due ? `<div class="meta ${isOverdue ? "overdue" : ""}">${isOverdue ? "已逾期 " : "提醒 "}${formatDue(task.due)}</div>` : ""}
+      ${task.url ? `<a class="task-link" href="${task.url}" target="_blank" rel="noopener">🔗 開啟連結</a>` : ""}
+      ${task.photos && task.photos.length ? `<div class="photo-list">${task.photos.map(p => `<img class="task-photo" src="${p}">`).join("")}</div>` : ""}
+    `;
+
+    if (task.photos && task.photos.length) {
+      li.querySelectorAll(".task-photo").forEach((imgEl, i) => {
+        imgEl.addEventListener("click", () => {
+          photoModalImg.src = task.photos[i];
+          photoModal.classList.add("open");
+        });
+      });
+    }
+
+    li.querySelector(".edit").addEventListener("click", () => {
+      editingIndex = index;
+      render();
+    });
+
+    li.querySelector("input").addEventListener("change", () => {
+      tasks[index].done = !tasks[index].done;
+      tasks[index].completedAt = tasks[index].done ? new Date().toISOString() : null;
+      save();
+      render();
+    });
+
+    li.querySelector(".delete").addEventListener("click", () => {
+      tasks.splice(index, 1);
+      save();
+      render();
+    });
+
+    return li;
+  }
+
+  function render() {
+    list.innerHTML = "";
+
+    const archived = tasks.filter(isArchived);
+    const active = tasks.filter(t => !isArchived(t));
+
+    // 類別顯示順序:固定的類別排前面,其他沒見過的類別排最後
+    const categoryOrder = ["工作", "家庭", "其他"];
+    const categories = [...new Set(active.map(t => t.category || "其他"))]
+      .sort((a, b) => categoryOrder.indexOf(a) - categoryOrder.indexOf(b));
+
+    categories.forEach((category) => {
+      const catClassMap = { "工作": "cat-work", "家庭": "cat-family", "其他": "cat-other" };
+      const header = document.createElement("div");
+      header.className = "category-header " + (catClassMap[category] || "cat-other");
+      header.textContent = category;
+      list.appendChild(header);
+
+      // 同一類別內,依照截止時間排序,沒設定時間的排在最後
+      const group = active
+        .filter(t => (t.category || "其他") === category)
+        .sort((a, b) => {
+          if (!a.due) return 1;
+          if (!b.due) return -1;
+          return new Date(a.due) - new Date(b.due);
+        });
+
+      group.forEach((task) => {
+        const index = tasks.indexOf(task);
+        list.appendChild(createTaskLi(task, index));
+      });
+    });
+
+    const doneCount = tasks.filter(t => t.done).length;
+    counter.textContent = tasks.length ? `${doneCount} / ${tasks.length} 已完成` : "目前沒有待辦事項";
+
+    // 封存區:完成超過24小時的事項收在這裡,預設收合
+    archiveList.innerHTML = "";
+    if (archived.length === 0) {
+      archiveToggle.style.display = "none";
+      archiveList.style.display = "none";
+    } else {
+      archiveToggle.style.display = "inline-block";
+      archiveToggle.textContent = `已完成封存 (${archived.length}) ${archiveOpen ? "▲" : "▼"}`;
+      archiveList.style.display = archiveOpen ? "block" : "none";
+      archived
+        .sort((a, b) => new Date(b.completedAt) - new Date(a.completedAt))
+        .forEach((task) => {
+          const index = tasks.indexOf(task);
+          archiveList.appendChild(createTaskLi(task, index));
+        });
+    }
+  }
+
+  // 把使用者選的照片縮小,轉成文字格式(dataURL)才能存進 localStorage
+  function resizePhoto(file, maxSize) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          let { width, height } = img;
+          if (width > height && width > maxSize) {
+            height = height * (maxSize / width);
+            width = maxSize;
+          } else if (height > maxSize) {
+            width = width * (maxSize / height);
+            height = maxSize;
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+          // 用 JPEG 格式、0.7 品質壓縮,進一步縮小檔案大小
+          resolve(canvas.toDataURL("image/jpeg", 0.7));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function addTask() {
+    const value = input.value.trim();
+    if (value === "") return;
+
+    let due = null;
+    if (dueDateInput.value) {
+      // 如果只填日期沒填時間,預設為當天 09:00
+      const time = dueTimeInput.value || "09:00";
+      due = `${dueDateInput.value}T${time}`;
+    }
+
+    // 處理網址:如果有填但忘了加 http:// 或 https://,自動補上
+    let url = urlInput.value.trim();
+    if (url && !/^https?:\/\//i.test(url)) {
+      url = "https://" + url;
+    }
+
+    // 處理照片:拍照(最多一張)和相簿(可多選),全部加進同一個陣列
+    const photos = [];
+    const allFiles = [...cameraInput.files, ...photoInput.files];
+    for (const file of allFiles) {
+      photos.push(await resizePhoto(file, 400));
+    }
+
+    tasks.push({ text: value, done: false, due, url: url || null, photos, category: categoryInput.value, completedAt: null });
+    save();
+    input.value = "";
+    urlInput.value = "";
+    dueDateInput.value = "";
+    dueTimeInput.value = "";
+    photoInput.value = "";
+    cameraInput.value = "";
+    photoInput.closest(".photo-btn").classList.remove("has-file");
+    cameraInput.closest(".photo-btn").classList.remove("has-file");
+    render();
+  }
+
+  addBtn.addEventListener("click", addTask);
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter") addTask(); });
+  urlInput.addEventListener("keydown", (e) => { if (e.key === "Enter") addTask(); });
+
+  // 每30秒重新整理一次畫面,讓逾期的事項即時變成紅字提示
+  setInterval(() => {
+    render();
+  }, 30000);
+
+  render();
+</script>
+
+</body>
+</html>
