@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>待辦清單</title>
+
+<!-- PWA與主畫面圖示設定 -->
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="待辦清單">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#F0A857">
 <style>
   :root {
     --cream: #FFF3DC;
@@ -149,13 +158,18 @@
 
   .datetime-row input {
     flex: 1;
+    min-width: 0;
     padding: 9px 12px;
     border: 2px solid var(--line);
     border-radius: 999px;
     font-size: 16px;
     color: var(--ink);
     background: var(--input-bg);
+    font-family: -apple-system, system-ui, sans-serif;
+    color-scheme: light;
   }
+
+  body.dark .datetime-row input { color-scheme: dark; }
 
   #addBtn {
     width: 100%;
@@ -743,10 +757,23 @@
       render();
     });
 
-    li.querySelector(".delete").addEventListener("click", () => {
-      tasks.splice(index, 1);
-      save();
-      render();
+    const deleteBtn = li.querySelector(".delete");
+    deleteBtn.addEventListener("click", () => {
+      if (deleteBtn.dataset.confirming === "true") {
+        tasks.splice(index, 1);
+        save();
+        render();
+        return;
+      }
+      // 第一次點擊:文字變成確認提示,3秒內沒有再點就恢復原狀
+      deleteBtn.dataset.confirming = "true";
+      deleteBtn.textContent = "確定刪除?";
+      setTimeout(() => {
+        if (deleteBtn.dataset.confirming === "true") {
+          deleteBtn.dataset.confirming = "false";
+          deleteBtn.textContent = "刪除";
+        }
+      }, 3000);
     });
 
     return li;
